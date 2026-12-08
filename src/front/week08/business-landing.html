@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사전신청 랜딩페이지 · 8주차 실습</title>
+  <style>
+    :root {
+      --ink: #14213d;
+      --muted: #55607a;
+      --bg: #ffffff;
+      --soft: #f4f6fb;
+      --brand: #2b59c3;
+      --brand-dark: #1d3f8f;
+      --accent: #f2a541;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .notice { background: #fff6e5; color: #7a4b00; font-size: .85rem; text-align: center; padding: 8px 12px; }
+
+    /* Hero */
+    .hero { padding: 80px 0 64px; background: linear-gradient(160deg, var(--soft) 0%, #ffffff 70%); }
+    .brand { font-weight: 800; color: var(--brand); letter-spacing: -.01em; margin: 0 0 20px; }
+    .hero h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.3; margin: 0 0 16px; max-width: 760px; }
+    .hero p.sub { font-size: clamp(1.02rem, 2.2vw, 1.2rem); color: var(--muted); max-width: 680px; margin: 0 0 32px; }
+    .btn {
+      display: inline-block; background: var(--brand); color: #fff; text-decoration: none; border: 0;
+      padding: 14px 28px; border-radius: 999px; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover, .btn:focus-visible { background: var(--brand-dark); }
+
+    section { padding: 64px 0; }
+    section.alt { background: var(--soft); }
+    h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 0 0 28px; text-align: center; }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .card { background: #fff; border-radius: var(--radius); padding: 26px; box-shadow: 0 4px 18px rgba(20, 33, 61, .07); }
+    .card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    /* Steps */
+    ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0 auto; max-width: 720px; }
+    ol.steps li { counter-increment: step; position: relative; padding: 14px 0 14px 60px; border-bottom: 1px dashed #d5dbe8; }
+    ol.steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 10px; width: 40px; height: 40px; border-radius: 50%;
+      background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700;
+    }
+
+    /* Pricing */
+    .price-card { display: flex; flex-direction: column; }
+    .price-card.featured { outline: 3px solid var(--accent); }
+    .price { font-size: 1.8rem; font-weight: 800; margin: 6px 0 12px; }
+    .price small { font-size: .9rem; font-weight: 500; color: var(--muted); }
+    .price-card ul { padding-left: 18px; margin: 0 0 12px; color: var(--muted); flex: 1; }
+    .price-note { font-size: .82rem; color: #8a5a00; background: #fff6e5; padding: 6px 10px; border-radius: 8px; }
+
+    /* FAQ */
+    details { background: #fff; border-radius: 12px; padding: 16px 20px; margin: 0 auto 12px; max-width: 760px; box-shadow: 0 2px 10px rgba(20,33,61,.05); }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { color: var(--muted); margin: 10px 0 0; }
+
+    /* Form */
+    form { max-width: 520px; margin: 0 auto; display: grid; gap: 12px; }
+    label { font-weight: 600; font-size: .95rem; }
+    input, select { width: 100%; padding: 12px 14px; border: 1px solid #c9d1e3; border-radius: 10px; font-size: 1rem; }
+    input:focus, select:focus { outline: 3px solid rgba(43, 89, 195, .25); border-color: var(--brand); }
+    .form-msg { text-align: center; font-weight: 600; color: var(--brand-dark); min-height: 1.6em; }
+    .privacy { font-size: .82rem; color: var(--muted); }
+
+    footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: .88rem; }
+  </style>
+</head>
+<body>
+  <p class="notice" role="note">8주차 실습용 초안 페이지입니다. 공개 전에 내용·가격·연락 수단을 직접 검토하세요.</p>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="brand" id="business-name"></p>
+      <h1 id="headline"></h1>
+      <p class="sub" id="subheadline"></p>
+      <a class="btn" href="#waitlist" id="cta-top"></a>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="problem-title">
+      <div class="wrap">
+        <h2 id="problem-title">이런 고민, 있으신가요?</h2>
+        <div class="grid" id="problems"></div>
+      </div>
+    </section>
+
+    <section class="alt" aria-labelledby="benefits-title">
+      <div class="wrap">
+        <h2 id="benefits-title">무엇이 달라지나요</h2>
+        <div class="grid" id="benefits"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">진행 방식</h2>
+        <ol class="steps" id="how"></ol>
+      </div>
+    </section>
+
+    <section class="alt" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 id="pricing-title">구성과 가격</h2>
+        <div class="grid" id="pricing"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <div id="faq"></div>
+      </div>
+    </section>
+
+    <section class="alt" id="waitlist" aria-labelledby="waitlist-title">
+      <div class="wrap">
+        <h2 id="waitlist-title">사전신청</h2>
+        <!--
+          실습용 폼입니다. 입력값은 어디에도 전송·저장되지 않습니다.
+          실제 운영 시에는 사용 중인 설문/폼 도구의 공식 임베드 코드로 교체하고,
+          개인정보 수집·이용 동의 문구를 반드시 넣으세요.
+        -->
+        <form id="waitlist-form" novalidate>
+          <label for="f-name">이름</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+          <label for="f-role">직무</label>
+          <select id="f-role" name="role">
+            <option>팀장 / 리더</option>
+            <option>실무자</option>
+            <option>대표 / 임원</option>
+            <option>기타</option>
+          </select>
+          <p class="privacy">실습 페이지에서는 입력 내용이 전송되지 않습니다. 운영 시 개인정보 수집·이용 동의 절차를 추가하세요.</p>
+          <button class="btn" type="submit" id="cta-bottom"></button>
+          <p class="form-msg" id="form-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footer-text"></span>
+  </footer>
+
+  <!-- Python 스크립트(week08/experience_to_business.py)가 아래 JSON 블록만 교체합니다. -->
+  <script id="page-data" type="application/json">
+{
+  "founder": "김하늘",
+  "business_name": "현업AI 워크숍",
+  "lean_canvas": {
+    "problem": ["AI를 쓰라는데 무엇부터 해야 할지 모름", "보안 기준이 없어 팀원들이 사용을 망설임", "외부 교육은 일반론이라 우리 업무에 안 맞음"]
+  },
+  "pricing_tiers": [
+    {"name": "입문", "price_krw": 290000, "includes": ["온라인 90분 워크숍"], "note": "가정 가격"},
+    {"name": "표준", "price_krw": 690000, "includes": ["사전 업무 진단", "현장 2시간 워크숍"], "note": "가정 가격"},
+    {"name": "프리미엄", "price_krw": 1290000, "includes": ["표준 구성 전체", "1개월 Q&A"], "note": "가정 가격"}
+  ],
+  "landing": {
+    "headline": "우리 팀 업무로 만드는 AI 사용 규칙, 2시간이면 충분합니다",
+    "subheadline": "팀의 반복 업무를 함께 진단하고, 바로 쓸 프롬프트와 보안 기준을 만들어 드립니다.",
+    "benefits": [{"title": "우리 업무에 맞춘 프롬프트", "description": "팀이 실제로 하는 업무로 프롬프트를 함께 만듭니다."}],
+    "how_it_works": ["사전신청", "업무 진단 설문", "워크숍 진행", "2주 후 점검"],
+    "faq": [{"question": "사전신청하면 바로 결제되나요?", "answer": "아니요. 사전신청은 무료입니다."}],
+    "cta_label": "무료 사전신청하기"
+  }
+}
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+      const data = JSON.parse(document.getElementById("page-data").textContent);
+      const landing = data.landing || {};
+      const $ = (id) => document.getElementById(id);
+      const el = (tag, text, className) => {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (className) node.className = className;
+        return node;
+      };
+      const won = (n) => new Intl.NumberFormat("ko-KR").format(Number(n) || 0) + "원";
+
+      document.title = (data.business_name || "") + " · 사전신청";
+      $("business-name").textContent = data.business_name || "";
+      $("headline").textContent = landing.headline || "";
+      $("subheadline").textContent = landing.subheadline || "";
+      $("cta-top").textContent = landing.cta_label || "사전신청하기";
+      $("cta-bottom").textContent = landing.cta_label || "사전신청하기";
+
+      // 고객 문제 (린 캔버스 problem 칸)
+      ((data.lean_canvas && data.lean_canvas.problem) || []).forEach((p) => {
+        const c = el("article", undefined, "card");
+        c.appendChild(el("p", "“" + p + "”"));
+        $("problems").appendChild(c);
+      });
+
+      // 혜택
+      (landing.benefits || []).forEach((b) => {
+        const c = el("article", undefined, "card");
+        c.appendChild(el("h3", b.title));
+        c.appendChild(el("p", b.description));
+        $("benefits").appendChild(c);
+      });
+
+      // 진행 방식
+      (landing.how_it_works || []).forEach((s) => $("how").appendChild(el("li", s)));
+
+      // 가격 (가운데 상품을 추천으로 강조)
+      const tiers = data.pricing_tiers || [];
+      tiers.forEach((t, i) => {
+        const c = el("article", undefined, "card price-card" + (tiers.length === 3 && i === 1 ? " featured" : ""));
+        c.appendChild(el("h3", t.name));
+        const price = el("p", undefined, "price");
+        price.appendChild(document.createTextNode(won(t.price_krw) + " "));
+        price.appendChild(el("small", "(VAT 별도 가정)"));
+        c.appendChild(price);
+        const ul = el("ul");
+        (t.includes || []).forEach((x) => ul.appendChild(el("li", x)));
+        c.appendChild(ul);
+        if (t.note) c.appendChild(el("p", t.note, "price-note"));
+        $("pricing").appendChild(c);
+      });
+
+      // FAQ
+      (landing.faq || []).forEach((f) => {
+        const d = el("details");
+        d.appendChild(el("summary", f.question));
+        d.appendChild(el("p", f.answer));
+        $("faq").appendChild(d);
+      });
+
+      // 실습용 폼: 전송하지 않고 안내 메시지만 표시
+      $("waitlist-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = $("f-name").value.trim();
+        $("form-msg").textContent = name
+          ? name + "님, 실습 페이지라 실제 신청은 접수되지 않았습니다. 운영 시 폼 도구를 연결하세요."
+          : "이름을 입력해 주세요.";
+      });
+
+      $("footer-text").textContent = "© " + new Date().getFullYear() + " " + (data.business_name || "") + " · 운영 " + (data.founder || "");
+    })();
+  </script>
+</body>
+</html>

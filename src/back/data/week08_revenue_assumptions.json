@@ -1,0 +1,17 @@
+{
+  "_comment": "모든 수치는 실습용 가정입니다. 본인의 검증 결과(사전신청 수, 인터뷰 반응)로 바꿔 넣으세요.",
+  "months": 12,
+  "product": {
+    "name": "현업AI 워크숍 (표준)",
+    "price_krw": 690000,
+    "hours_per_sale": 8,
+    "variable_cost_rate": 0.05
+  },
+  "fixed_monthly_cost_krw": 50000,
+  "max_sales_per_month": 2,
+  "scenarios": {
+    "보수": {"monthly_leads": 15, "lead_growth_rate": 0.05, "conversion_rate": 0.03},
+    "기본": {"monthly_leads": 25, "lead_growth_rate": 0.10, "conversion_rate": 0.05},
+    "낙관": {"monthly_leads": 40, "lead_growth_rate": 0.15, "conversion_rate": 0.08}
+  }
+}
