@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>퍼스널 브랜드 포트폴리오 · 7주차 실습</title>
+  <style>
+    :root {
+      --primary: #1F3A5F;
+      --secondary: #F2F4F7;
+      --accent: #E8772E;
+      --text: #1d2433;
+      --muted: #5a6478;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--secondary);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    header.hero { background: var(--primary); color: #fff; padding: 72px 0 56px; }
+    .hero .eyebrow { opacity: .8; font-size: .95rem; margin: 0 0 8px; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0; line-height: 1.25; }
+    .hero .tagline { font-size: clamp(1.1rem, 2.6vw, 1.4rem); margin: 12px 0 24px; color: #ffe3cf; }
+    .hero .positioning { max-width: 680px; font-size: 1.05rem; opacity: .95; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding: 0; list-style: none; }
+    .chips li { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); padding: 4px 14px; border-radius: 999px; font-size: .9rem; }
+
+    /* Sections */
+    main section { padding: 48px 0 8px; }
+    h2 { color: var(--primary); font-size: 1.5rem; margin: 0 0 20px; display: flex; align-items: center; gap: 10px; }
+    h2::before { content: ""; width: 6px; height: 1.2em; background: var(--accent); border-radius: 3px; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card { background: #fff; border-radius: var(--radius); padding: 22px; box-shadow: 0 2px 10px rgba(20,30,50,.06); }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--primary); }
+    .card p { margin: 0; color: var(--muted); }
+    .card ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+    .story { font-size: 1.08rem; background: #fff; border-left: 6px solid var(--accent); padding: 24px; border-radius: var(--radius); }
+    .highlights li { margin-bottom: 6px; }
+
+    /* Tone */
+    .tone { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+    .tone .card h3.do { color: #1b7a4b; }
+    .tone .card h3.dont { color: #b3261e; }
+
+    /* Calendar */
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e6e9ef; vertical-align: top; }
+    th { background: var(--primary); color: #fff; font-weight: 600; }
+    td.week { font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .table-scroll { overflow-x: auto; border-radius: var(--radius); }
+
+    /* Palette */
+    .swatch { height: 64px; border-radius: 10px; margin-bottom: 10px; border: 1px solid rgba(0,0,0,.08); }
+
+    footer { padding: 48px 0; color: var(--muted); font-size: .9rem; text-align: center; }
+
+    @media (max-width: 640px) {
+      .tone { grid-template-columns: 1fr; }
+      header.hero { padding: 48px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="role"></p>
+      <h1 id="name"></h1>
+      <p class="tagline" id="tagline"></p>
+      <p class="positioning" id="positioning"></p>
+      <ul class="chips" id="keywords" aria-label="핵심 키워드"></ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="story-title">
+      <h2 id="story-title">브랜드 스토리</h2>
+      <p class="story" id="story"></p>
+    </section>
+
+    <section aria-labelledby="highlights-title">
+      <h2 id="highlights-title">경력 하이라이트</h2>
+      <div class="card"><ul class="highlights" id="highlights"></ul></div>
+    </section>
+
+    <section aria-labelledby="offers-title">
+      <h2 id="offers-title">이런 도움을 드립니다</h2>
+      <div class="grid" id="offers"></div>
+    </section>
+
+    <section aria-labelledby="pillars-title">
+      <h2 id="pillars-title">콘텐츠 필러</h2>
+      <div class="grid" id="pillars"></div>
+    </section>
+
+    <section aria-labelledby="tone-title">
+      <h2 id="tone-title">톤앤매너</h2>
+      <div class="tone">
+        <div class="card"><h3 class="do">이렇게 씁니다 (Do)</h3><ul id="tone-do"></ul></div>
+        <div class="card"><h3 class="dont">이렇게 쓰지 않습니다 (Don't)</h3><ul id="tone-dont"></ul></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="channels-title">
+      <h2 id="channels-title">채널별 소개</h2>
+      <div class="grid" id="channels"></div>
+    </section>
+
+    <section aria-labelledby="calendar-title">
+      <h2 id="calendar-title">4주 콘텐츠 캘린더</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">주차</th><th scope="col">채널</th><th scope="col">형식</th><th scope="col">주제</th><th scope="col">첫 문장(훅)</th></tr></thead>
+          <tbody id="calendar"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="palette-title">
+      <h2 id="palette-title">브랜드 컬러</h2>
+      <div class="grid" id="palette"></div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    myAIEdu 7주차 · 퍼스널 브랜딩 완성형 실습 결과물 — 내용은 반드시 본인이 검토·수정 후 공개하세요.
+  </footer>
+
+  <!-- Python 스크립트(week07/brand_builder.py)가 아래 JSON 블록만 교체합니다. -->
+  <script id="page-data" type="application/json">
+{
+  "name": "김하늘",
+  "role": "중견 제조기업 마케팅팀 9년차 과장",
+  "highlights": ["B2B 전시회 리드 관리 프로세스 개선", "사내 생성형 AI 활용 가이드 작성 및 팀 교육"],
+  "positioning_statement": "나는 생성형 AI 도입을 고민하는 B2B 실무자가 막막함을 실행 가능한 업무 루틴으로 바꾸도록 돕는 '현업형 AI 마케팅 코치'입니다.",
+  "tagline": "현업의 언어로 푸는 AI",
+  "core_keywords": ["현업형 AI", "B2B 마케팅", "쉬운 설명"],
+  "brand_story": "반복 업무에 지친 팀을 보며 자동화를 고민하기 시작했고, 사내 AI 가이드를 만들며 '도구보다 업무 맥락이 먼저'라는 것을 배웠습니다.",
+  "tone_and_manner": {"do": ["실제 업무 장면으로 시작하기"], "dont": ["근거 없는 효율 수치 단정"]},
+  "color_palette": [
+    {"role": "primary", "name": "딥 네이비", "hex": "#1F3A5F", "usage": "제목, 핵심 버튼"},
+    {"role": "secondary", "name": "클라우드 그레이", "hex": "#F2F4F7", "usage": "배경"},
+    {"role": "accent", "name": "선라이즈 오렌지", "hex": "#E8772E", "usage": "강조"}
+  ],
+  "channel_bios": [{"channel": "LinkedIn", "bio": "B2B 마케터 9년차 | 현업의 언어로 생성형 AI를 풉니다"}],
+  "signature_offers": [{"title": "팀 맞춤 AI 업무 가이드 워크숍", "description": "팀의 반복 업무를 진단해 프롬프트 라이브러리를 함께 만듭니다."}],
+  "content_pillars": [{"pillar": "현업 AI 루틴", "description": "B2B 업무 장면별 AI 활용", "example_topics": ["리드 분류 자동화"]}],
+  "content_calendar": [{"week": 1, "channel": "LinkedIn", "format": "텍스트 포스트", "topic": "리드 분류 자동화", "hook": "명함 300장, 아직도 손으로 옮기시나요?"}],
+  "consistency_checklist": []
+}
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+      const data = JSON.parse(document.getElementById("page-data").textContent);
+      const $ = (id) => document.getElementById(id);
+
+      // 텍스트는 항상 textContent로 넣어 HTML 주입을 막습니다.
+      const el = (tag, text, className) => {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (className) node.className = className;
+        return node;
+      };
+      const fillList = (target, items) => (items || []).forEach((t) => target.appendChild(el("li", t)));
+
+      // 1) 컬러: #RRGGBB 형식만 CSS 변수에 반영
+      const isHex = (v) => /^#[0-9a-fA-F]{6}$/.test(v || "");
+      (data.color_palette || []).forEach((c) => {
+        if (["primary", "secondary", "accent"].includes(c.role) && isHex(c.hex)) {
+          document.documentElement.style.setProperty("--" + c.role, c.hex);
+        }
+      });
+
+      // 2) 히어로
+      document.title = data.name + " · " + data.tagline;
+      $("name").textContent = data.name;
+      $("role").textContent = data.role;
+      $("tagline").textContent = data.tagline;
+      $("positioning").textContent = data.positioning_statement;
+      fillList($("keywords"), data.core_keywords);
+
+      // 3) 스토리 · 하이라이트
+      $("story").textContent = data.brand_story;
+      fillList($("highlights"), data.highlights);
+
+      // 4) 카드형 섹션
+      const card = (title, body, list) => {
+        const c = el("article", undefined, "card");
+        c.appendChild(el("h3", title));
+        c.appendChild(el("p", body));
+        if (list && list.length) {
+          const ul = el("ul");
+          fillList(ul, list);
+          c.appendChild(ul);
+        }
+        return c;
+      };
+      (data.signature_offers || []).forEach((o) => $("offers").appendChild(card(o.title, o.description)));
+      (data.content_pillars || []).forEach((p) => $("pillars").appendChild(card(p.pillar, p.description, p.example_topics)));
+      (data.channel_bios || []).forEach((b) => $("channels").appendChild(card(b.channel, b.bio)));
+
+      // 5) 톤앤매너
+      fillList($("tone-do"), data.tone_and_manner && data.tone_and_manner.do);
+      fillList($("tone-dont"), data.tone_and_manner && data.tone_and_manner.dont);
+
+      // 6) 캘린더
+      (data.content_calendar || [])
+        .slice()
+        .sort((a, b) => a.week - b.week)
+        .forEach((row) => {
+          const tr = el("tr");
+          tr.appendChild(el("td", row.week + "주차", "week"));
+          [row.channel, row.format, row.topic, row.hook].forEach((v) => tr.appendChild(el("td", v)));
+          $("calendar").appendChild(tr);
+        });
+
+      // 7) 팔레트
+      (data.color_palette || []).forEach((c) => {
+        const box = el("article", undefined, "card");
+        const sw = el("div", undefined, "swatch");
+        if (isHex(c.hex)) sw.style.background = c.hex;
+        box.appendChild(sw);
+        box.appendChild(el("h3", c.name + " " + c.hex));
+        box.appendChild(el("p", c.role + " · " + c.usage));
+        $("palette").appendChild(box);
+      });
+    })();
+  </script>
+</body>
+</html>
