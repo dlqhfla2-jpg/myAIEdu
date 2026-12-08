@@ -94,17 +94,12 @@ class LLMClient:
                 fallbacks="default",
             ) as stream:
                 response = stream.get_final_message()
-        except anthropic.AuthenticationError as exc:
-            raise LLMError(
-                "인증 실패: 터미널에서 `ant auth login` 하거나 ANTHROPIC_API_KEY를 설정하세요. "
-                "키 없이 체험하려면 --demo 옵션을 사용하세요."
-            ) from exc
-        except anthropic.RateLimitError as exc:
-            raise LLMError("요청 한도를 초과했습니다. 잠시 후 다시 시도하세요.") from exc
         except anthropic.APIStatusError as exc:
-            raise LLMError(f"API 오류({exc.status_code}): {exc.message}") from exc
+            raise LLMError(_korean_status_error(exc)) from exc
+        except anthropic.APITimeoutError as exc:
+            raise LLMError("응답 대기 시간이 초과되었습니다. 잠시 후 다시 시도하세요.") from exc
         except anthropic.APIConnectionError as exc:
-            raise LLMError("네트워크 연결을 확인하세요.") from exc
+            raise LLMError("Claude API 서버에 연결할 수 없습니다. 인터넷 연결을 확인하세요.") from exc
 
         if response.stop_reason == "refusal":
             reason = getattr(response.stop_details, "explanation", None) if response.stop_details else None
@@ -112,6 +107,49 @@ class LLMClient:
         if response.stop_reason == "max_tokens":
             raise LLMError("응답이 길이 제한에 걸려 잘렸습니다. 입력을 줄여 다시 시도하세요.")
         return response
+
+
+DEMO_HINT = "API 없이 체험하려면 명령 끝에 --demo 를 붙여 실행하세요."
+
+
+def _korean_status_error(exc) -> str:
+    """API가 돌려준 HTTP 오류를 수강생이 이해할 수 있는 한국어 안내로 바꿉니다.
+
+    원문 메시지 대신 '무엇이 문제이고 무엇을 하면 되는지'를 알려 주고,
+    문의할 때 쓸 수 있도록 요청 ID를 덧붙입니다.
+    """
+    status = exc.status_code
+    detail = str(exc.message or "")
+    lowered = detail.lower()
+
+    if "credit balance" in lowered:
+        message = (
+            "API 크레딧이 부족합니다. platform.claude.com 의 Settings → Billing 에서 크레딧을 충전한 뒤 "
+            "다시 실행하세요. (거절된 요청에는 요금이 청구되지 않습니다.) " + DEMO_HINT
+        )
+    elif status == 401:
+        message = (
+            "인증에 실패했습니다. 터미널에서 `ant auth login` 으로 다시 로그인하거나 "
+            "ANTHROPIC_API_KEY 값을 확인하세요. " + DEMO_HINT
+        )
+    elif status == 403:
+        message = "이 계정(또는 워크스페이스)에는 해당 기능을 사용할 권한이 없습니다. 조직 관리자에게 문의하세요."
+    elif status == 404:
+        message = f"요청한 모델({MODEL})이나 기능을 찾을 수 없습니다. SDK를 최신 버전으로 업데이트해 보세요."
+    elif status == 413:
+        message = "입력 내용이 너무 깁니다. 입력 파일의 내용을 줄여서 다시 시도하세요."
+    elif status == 429:
+        message = "짧은 시간에 요청이 너무 많았습니다. 1~2분 뒤에 다시 시도하세요."
+    elif status >= 500:
+        message = "Claude API 서버가 일시적으로 혼잡하거나 오류가 발생했습니다. 잠시 후 다시 시도하세요."
+    elif status == 400:
+        message = f"요청 형식에 문제가 있습니다. 입력 파일과 코드를 확인하세요. (원문: {detail})"
+    else:
+        message = f"API 오류가 발생했습니다. (원문: {detail})"
+
+    request_id = getattr(exc, "request_id", None)
+    suffix = f" [HTTP {status}" + (f" · 요청 ID {request_id}]" if request_id else "]")
+    return message + suffix
 
 
 def _first_text(response) -> str:

@@ -171,7 +171,8 @@ Claude 등 사용 중인 AI 채팅 도구에 아래 프롬프트를 붙여넣습
 | 증상 | 원인 / 해결 |
 |---|---|
 | `anthropic 패키지가 없습니다` | `pip install -r requirements.txt` 실행, 또는 `--demo`로 진행 |
-| `인증 실패` | `ant auth login` 또는 `ANTHROPIC_API_KEY` 설정 확인 |
+| `API 크레딧이 부족합니다` | Console 조직에 크레딧이 없음. platform.claude.com → Settings → Billing에서 충전 (거절된 요청은 청구되지 않음), 또는 `--demo`로 진행 |
+| `인증에 실패했습니다` | `ant auth login` 또는 `ANTHROPIC_API_KEY` 설정 확인 |
 | `ModuleNotFoundError: common` | 반드시 `src/back` 폴더에서 `python -m week07.brand_builder` 형식으로 실행 |
 | CSV가 엑셀에서 깨짐 | 파일은 UTF-8 BOM으로 저장됩니다. 구글 시트에서는 '가져오기' 사용 |
 | 페이지 색이 안 바뀜 | `hex`가 `#RRGGBB` 6자리 형식이 아니면 기본 색이 유지됩니다 |

@@ -186,6 +186,7 @@ python -m week08.revenue_simulator
 
 | 증상 | 원인 / 해결 |
 |---|---|
+| `API 크레딧이 부족합니다` | Console 조직에 크레딧이 없음. platform.claude.com → Settings → Billing에서 충전 (거절된 요청은 청구되지 않음), 또는 `--demo`로 진행 |
 | `--idea 는 1~3 사이로 지정하세요` | 아이디어 번호는 평가표의 `#` 열 (1부터 시작) |
 | 아이디어가 너무 거창함 | `constraints.weekly_hours`와 예산을 현실적으로 다시 적고, `notes`에 "주말 하루만 가능" 같은 조건 추가 |
 | 시뮬레이션 결과가 지나치게 낙관적 | 전환율 가정을 낮추고, `hours_per_sale`에 준비·이동·사후관리 시간을 포함 |

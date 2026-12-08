@@ -121,6 +121,35 @@ class RealModeRequestTest(unittest.TestCase):
         self.assertEqual(kwargs["output_config"]["effort"], "high")
         self.assertEqual(kwargs["output_config"]["format"]["schema"], schema)
 
+    def _client_raising(self, status: int, message: str):
+        import anthropic
+        import httpx2
+
+        request = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
+        response = httpx2.Response(status, request=request, headers={"request-id": "req_test"})
+        error_class = {400: anthropic.BadRequestError, 401: anthropic.AuthenticationError, 529: anthropic.InternalServerError}
+        error = error_class[status](message, response=response, body=None)
+        llm = LLMClient(demo=False)
+        llm._client = mock.MagicMock()
+        llm._client.beta.messages.stream.side_effect = error
+        return llm
+
+    def test_korean_error_messages(self):
+        cases = {
+            (400, "Your credit balance is too low to access the Anthropic API."): "크레딧이 부족",
+            (401, "invalid x-api-key"): "인증에 실패",
+            (529, "Overloaded"): "일시적으로 혼잡",
+            (400, "messages: field required"): "요청 형식",
+        }
+        for (status, message), expected in cases.items():
+            with self.subTest(status=status, message=message):
+                with self.assertRaises(LLMError) as ctx:
+                    self._client_raising(status, message).generate_text("sys", "hi", "")
+                text = str(ctx.exception)
+                self.assertIn(expected, text)
+                self.assertIn(f"HTTP {status}", text)
+                self.assertIn("req_test", text)
+
     def test_refusal_raises(self):
         response = SimpleNamespace(
             stop_reason="refusal",
