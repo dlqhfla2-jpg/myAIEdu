@@ -1,0 +1,21 @@
+# 비밀 정보
+.env
+.env.*
+!.env.example
+
+# 실습 산출물
+src/back/output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / 에디터
+.DS_Store
+.vscode/
+.idea/
+
+# 개인 로컬 설정
+.claude/settings.local.json
